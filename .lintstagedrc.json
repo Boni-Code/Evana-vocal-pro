@@ -1,0 +1,16 @@
+{
+  "src/**/*.{ts,tsx}": [
+    "prettier --write",
+    "eslint --fix --max-warnings=0"
+  ],
+  "src/**/*.{js,jsx}": [
+    "prettier --write",
+    "eslint --fix --max-warnings=0"
+  ],
+  "src/**/*.{json,css,md}": [
+    "prettier --write"
+  ],
+  "*.{json,md,html,yml,yaml}": [
+    "prettier --write"
+  ]
+}

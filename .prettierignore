@@ -1,0 +1,10 @@
+dist
+build
+node_modules
+coverage
+public
+scripts
+*.min.js
+*.min.css
+package-lock.json
+.husky

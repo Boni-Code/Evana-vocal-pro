@@ -1,0 +1,42 @@
+#!/usr/bin/env sh
+# ============================================================================
+# Evana VOCAL PRO — PRE-COMMIT GATEKEEPER
+# ============================================================================
+# Runs before every git commit. Blocks the commit if:
+#   1. Formatting issues exist (Prettier auto-fixes them)
+#   2. Lint errors or warnings remain (ESLint --max-warnings=0)
+#   3. TypeScript type-check fails
+#
+# To bypass in an emergency (NOT RECOMMENDED): git commit --no-verify
+# ============================================================================
+
+echo "🛡️  Evana Vocal Pro — Running pre-commit checks..."
+echo ""
+
+# 1. Run lint-staged (Prettier + ESLint on staged files)
+echo "📋 Step 1/2: Lint & format staged files..."
+npx lint-staged
+LINT_EXIT=$?
+
+if [ $LINT_EXIT -ne 0 ]; then
+  echo ""
+  echo "❌ Lint/format checks failed. Fix the issues above and try again."
+  echo "   Tip: Most issues auto-fix when you save in your IDE."
+  exit 1
+fi
+
+# 2. Run TypeScript type check on entire project
+echo ""
+echo "🔍 Step 2/2: TypeScript type check..."
+npx tsc --noEmit
+TSC_EXIT=$?
+
+if [ $TSC_EXIT -ne 0 ]; then
+  echo ""
+  echo "❌ TypeScript type check failed. Fix the type errors above."
+  exit 1
+fi
+
+echo ""
+echo "✅ All pre-commit checks passed! Committing..."
+exit 0
